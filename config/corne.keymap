@@ -91,10 +91,10 @@
 
         default_layer {
             bindings = <
-&kp TAB  &kp Q  &kp W  &kp E   &kp R      &kp T             &kp Y                     &kp U              &kp I      &kp O    &kp P     &kp BACKSPACE
-&kp ESC  &kp A  &kp S  &kp D   &kp F      &kp G             &kp H                     &kp J              &kp K      &kp L    &kp SEMI  &kp SINGLE_QUOTE
-&none    &kp Z  &kp X  &kp C   &kp V      &kp B             &kp N                     &kp M              &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
-                       &tog 1  &kp SPACE  &kp LEFT_SHIFT    &hm RIGHT_CONTROL ESCAPE  &mt RIGHT_GUI RET  &tog 2
+&kp TAB  &kp Q             &kp W             &kp E   &kp R      &kp T             &kp Y                     &kp U       &kp I      &kp O              &kp P                 &kp BACKSPACE
+&kp ESC  &weak LEFT_ALT A  &weak LEFT_GUI S  &kp D   &kp F      &kp G             &kp H                     &kp J       &kp K      &weak RIGHT_GUI L  &weak RIGHT_ALT SEMI  &kp SINGLE_QUOTE
+&none    &kp Z             &kp X             &kp C   &kp V      &kp B             &kp N                     &kp M       &kp COMMA  &kp DOT            &kp FSLH              &kp RSHFT
+                                             &tog 1  &kp SPACE  &kp LEFT_SHIFT    &hm RIGHT_CONTROL ESCAPE  &kp RETURN  &tog 2
             >;
         };
 
