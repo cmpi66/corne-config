@@ -31,6 +31,7 @@
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
         };
+
         hs: homerow_shifts {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -38,6 +39,29 @@
             quick-tap-ms = <0>;
             flavor = "balanced";
             bindings = <&kp>, <&kp>;
+        };
+
+        weak: weak {
+            compatible = "zmk,behavior-hold-tap";
+            label = "WEAK";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <230>;
+            flavor = "tap-preferred";
+            require-prior-idle-ms = <125>;
+            quick-tap-ms = <230>;
+        };
+
+        shifthr: shifthr {
+            compatible = "zmk,behavior-hold-tap";
+            label = "SHIFTHR";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <185>;
+            flavor = "tap-preferred";
+            quick-tap-ms = <185>;
         };
     };
 
@@ -55,9 +79,9 @@
         default_layer {
             bindings = <
 &kp TAB    &kp Q         &kp W        &kp E        &kp R         &kp T        &kp Y  &kp U    &kp I      &kp O    &kp P     &kp BACKSPACE
-&hm LGUI ESC    &hm LCTRL A   &hm LALT S   &kp D   &kp F         &kp G        &kp H  &kp J    &kp K      &kp L    &kp SEMI  &kp SINGLE_QUOTE
+&kp ESC    &weak LGUI A  &weak LALT S  &shifthr LCTRL D          &shifthr LSHFT F         &kp G        &kp H  &kp J    &kp K      &kp L    &kp SEMI  &kp SINGLE_QUOTE
 &kp LSHFT  &kp Z         &kp X        &kp C        &kp V         &kp B        &kp N  &kp M    &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
-                                       &kp LALT     &kp SPACE     &tog 1       &tog 2 &mt RIGHT_GUI RET  &sl 4
+                                       &kp TAB     &kp SPACE     &tog 1       &tog 2 &mt RIGHT_GUI RET  &sl 4
             >;
         };
 
