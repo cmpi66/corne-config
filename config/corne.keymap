@@ -111,19 +111,19 @@
 
         default_layer {
             bindings = <
-&none   &kp Q             &kp W             &kp E   &kp R      &kp T             &kp Y                     &kp U       &kp I      &kp O              &kp P                 &none 
-&none  &weak LEFT_ALT A  &weak LEFT_GUI S  &shifthr LEFT_SHIFT D   &shifthr LEFT_CONTROL F      &kp G             &kp H                     &shifthr RIGHT_CONTROL J       &shifthr RIGHT_SHIFT K      &weak RIGHT_GUI L  &weak RIGHT_ALT SEMI  &kp SINGLE_QUOTE
-&none    &kp Z             &kp X             &kp C   &kp V      &kp B             &kp N                     &kp M       &kp COMMA  &kp DOT            &kp FSLH              &none
-                                             &tog 1  &kp SPACE  &kp TAB    &kp BACKSPACE   &kp RETURN  &tog 2
+&none  &kp Q             &kp W             &kp E                  &kp R                    &kp T      &kp Y          &kp U                     &kp I                   &kp O              &kp P                 &none
+&none  &weak LEFT_ALT A  &weak LEFT_GUI S  &shifthr LEFT_SHIFT D  &shifthr LEFT_CONTROL F  &kp G      &kp H          &shifthr RIGHT_CONTROL J  &shifthr RIGHT_SHIFT K  &weak RIGHT_GUI L  &weak RIGHT_ALT SEMI  &kp SINGLE_QUOTE
+&none  &kp Z             &kp X             &kp C                  &kp V                    &kp B      &kp N          &kp M                     &kp COMMA               &kp DOT            &kp FSLH              &none
+                                           &tog 1                 &kp SPACE                &kp TAB    &kp BACKSPACE  &kp RETURN                &tog 2
             >;
         };
 
         symbol_layer {
             bindings = <
-&kp GRAVE  &kp EXCL  &kp AT    &kp HASH   &kp DLLR   &kp PRCNT    &kp CARET  &kp AMPS  &kp ASTRK  &kp LPAR  &kp RPAR   &kp BACKSPACE
-&kp TILDE  &kp PLUS  &kp PIPE  &kp UNDER  &kp MINUS  &kp EQUAL    &kp SQT    &kp DQT   &kp LBRC   &kp RBRC  &kp LBKT   &kp RBKT
-&trans     &kp TAB   &kp LT    &kp GT     &kp FSLH   &kp QMARK    &kp COLON  &kp SEMI  &kp BSLH   &kp DOT   &kp COMMA  &kp RSHFT
-                               &to 0      &trans     &trans       &trans     &trans    &to 2
+&none   &kp EXCL                 &kp AT                   &kp HASH                      &kp DLLR                        &kp PRCNT    &kp CARET     &kp AMPS                         &kp ASTRK                      &kp LPAR                  &kp RPAR                  &none
+&none   &weak LEFT_ALT NUMBER_1  &weak LEFT_GUI NUMBER_2  &shifthr LEFT_SHIFT NUMBER_3  &shifthr LEFT_CONTROL NUMBER_4  &kp N5       &kp NUMBER_6  &shifthr RIGHT_CONTROL NUMBER_7  &shifthr RIGHT_SHIFT NUMBER_8  &weak RIGHT_GUI NUMBER_9  &weak RIGHT_ALT NUMBER_0  &none
+&trans  &kp LEFT_BRACKET         &kp RIGHT_BRACKET        &kp LEFT_BRACE                &kp RIGHT_BRACE                 &kp GRAVE    &kp MINUS     &kp EQUAL                        &kp PLUS                       &kp BACKSLASH             &kp PIPE                  &none
+                                                          &to 0                         &trans                          &trans       &trans        &trans                           &to 2
             >;
         };
 
