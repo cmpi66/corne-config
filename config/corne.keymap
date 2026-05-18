@@ -118,19 +118,19 @@
             >;
         };
 
-        symbol_layer {
+        num-and-sym {
             bindings = <
 &none   &kp EXCL                 &kp AT                   &kp HASH                      &kp DLLR                        &kp PRCNT    &kp CARET     &kp AMPS                         &kp ASTRK                      &kp LPAR                  &kp RPAR                  &none
 &none   &weak LEFT_ALT NUMBER_1  &weak LEFT_GUI NUMBER_2  &shifthr LEFT_SHIFT NUMBER_3  &shifthr LEFT_CONTROL NUMBER_4  &kp N5       &kp NUMBER_6  &shifthr RIGHT_CONTROL NUMBER_7  &shifthr RIGHT_SHIFT NUMBER_8  &weak RIGHT_GUI NUMBER_9  &weak RIGHT_ALT NUMBER_0  &none
-&trans  &kp LEFT_BRACKET         &kp RIGHT_BRACKET        &kp LEFT_BRACE                &kp RIGHT_BRACE                 &kp GRAVE    &kp MINUS     &kp EQUAL                        &kp PLUS                       &kp BACKSLASH             &kp PIPE                  &none
+&trans  &kp LEFT_BRACKET         &kp RIGHT_BRACKET        &kp LEFT_BRACE                &kp RIGHT_BRACE                 &kp GRAVE    &kp MINUS     &kp EQUAL                        &kp PLUS                       &kp SINGLE_QUOTE          &kp PIPE                  &none
                                                           &to 0                         &trans                          &trans       &trans        &trans                           &to 2
             >;
         };
 
-        number_layer {
+        nav-and-fkeys {
             bindings = <
 &none   &kp F1        &kp F2        &kp F3        &kp F4         &kp F5        &kp F6    &kp F7          &kp F8        &kp F9     &kp F10          &none
-&trans  &kp F11       &kp F12       &kp DELETE    &none          &none         &kp LEFT  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT  &none            &none
+&trans  &kp F11       &kp F12       &kp DELETE    &none          &none         &kp LEFT  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT  &kp BACKSLASH    &none
 &none   &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_DISC 2  &bt BT_CLR    &kp HOME  &kp PAGE_DOWN   &kp PAGE_UP   &kp END    &kp PRINTSCREEN  &none
                                     &to 0         &trans         &trans        &trans    &trans          &trans
             >;
