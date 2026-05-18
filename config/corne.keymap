@@ -19,6 +19,26 @@
             key-positions = <36 41>;
             layers = <1 2 3>;
         };
+
+        escape {
+            bindings = <&kp ESCAPE>;
+            key-positions = <16 19>;
+        };
+
+        under {
+            bindings = <&kp UNDER>;
+            key-positions = <28 31>;
+        };
+
+        dash {
+            bindings = <&kp MINUS>;
+            key-positions = <4 7>;
+        };
+
+        capsword {
+            bindings = <&caps_word>;
+            key-positions = <13 22>;
+        };
     };
 
     behaviors {
@@ -91,10 +111,10 @@
 
         default_layer {
             bindings = <
-&kp TAB  &kp Q             &kp W             &kp E   &kp R      &kp T             &kp Y                     &kp U       &kp I      &kp O              &kp P                 &kp BACKSPACE
-&kp ESC  &weak LEFT_ALT A  &weak LEFT_GUI S  &kp D   &kp F      &kp G             &kp H                     &kp J       &kp K      &weak RIGHT_GUI L  &weak RIGHT_ALT SEMI  &kp SINGLE_QUOTE
-&none    &kp Z             &kp X             &kp C   &kp V      &kp B             &kp N                     &kp M       &kp COMMA  &kp DOT            &kp FSLH              &kp RSHFT
-                                             &tog 1  &kp SPACE  &kp LEFT_SHIFT    &hm RIGHT_CONTROL ESCAPE  &kp RETURN  &tog 2
+&none   &kp Q             &kp W             &kp E   &kp R      &kp T             &kp Y                     &kp U       &kp I      &kp O              &kp P                 &none 
+&none  &weak LEFT_ALT A  &weak LEFT_GUI S  &shifthr LEFT_SHIFT D   &shifthr LEFT_CONTROL F      &kp G             &kp H                     &shifthr RIGHT_CONTROL J       &shifthr RIGHT_SHIFT K      &weak RIGHT_GUI L  &weak RIGHT_ALT SEMI  &kp SINGLE_QUOTE
+&none    &kp Z             &kp X             &kp C   &kp V      &kp B             &kp N                     &kp M       &kp COMMA  &kp DOT            &kp FSLH              &none
+                                             &tog 1  &kp SPACE  &kp TAB    &kp backspace   &kp RETURN  &tog 2
             >;
         };
 
