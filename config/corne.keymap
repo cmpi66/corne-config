@@ -120,9 +120,9 @@
 
         num-and-sym {
             bindings = <
-&trans  &kp EXCL          &kp AT             &kp HASH        &kp DLLR         &kp PRCNT    &kp CARET     &kp AMPS      &kp ASTRK     &kp LPAR          &kp RPAR      &trans
-&trans  &kp NUMBER_1      &kp NUMBER_2       &kp NUMBER_3    &kp NUMBER_4     &kp N5       &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9      &kp NUMBER_0  &trans
-&trans  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE  &kp GRAVE    &kp MINUS     &kp EQUAL     &kp PLUS      &kp SINGLE_QUOTE  &kp PIPE      &trans
+&trans  &kp EXCL          &kp AT             &kp HASH        &kp DLLR         &kp PRCNT    &kp CARET     &kp AMPS      &kp ASTRK     &kp LPAR      &kp RPAR      &trans
+&trans  &kp NUMBER_1      &kp NUMBER_2       &kp NUMBER_3    &kp NUMBER_4     &kp N5       &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp NUMBER_0  &trans
+&trans  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE  &kp GRAVE    &kp MINUS     &kp EQUAL     &kp PLUS      &kp PERIOD    &kp PIPE      &trans
                                              &to 0           &trans           &trans       &trans        &trans        &to 2
             >;
         };
