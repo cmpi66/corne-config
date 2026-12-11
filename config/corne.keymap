@@ -1,14 +1,33 @@
 /*
  * Copyright 2024 Michał Minarowski (@n3oney)
- * 
+ *
  * Originally created for QMK by Mark Stosberg (@markstos)
- * 
+ *
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
+
+/*
+ * Corne key positions (42 keys)
+ *
+ *  0  1  2  3  4  5      6  7  8  9 10 11
+ * 12 13 14 15 16 17     18 19 20 21 22 23
+ * 24 25 26 27 28 29     30 31 32 33 34 35
+ *          36 37 38     39 40 41
+ *
+ * Home row mods (same finger -> same modifier on both hands):
+ *   pinky = Ctrl, ring = Alt, middle = Super, index = Shift
+ *   A S D F  /  J K L ;
+ */
+
+#define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29
+#define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35
+#define THUMBS 36 37 38 39 40 41
+#define HRM_L 13 14 15 16
+#define HRM_R 19 20 21 22
 
 / {
     combos {
@@ -39,6 +58,24 @@
             bindings = <&caps_word>;
             key-positions = <13 22>;
         };
+
+        // E + I -> '
+        squote {
+            bindings = <&kp SQT>;
+            key-positions = <3 8>;
+        };
+
+        // C + , -> "
+        dquote {
+            bindings = <&kp DQT>;
+            key-positions = <27 32>;
+        };
+
+        // W + O -> Print Screen
+        prtsc {
+            bindings = <&kp PSCRN>;
+            key-positions = <2 9>;
+        };
     };
 
     behaviors {
@@ -61,27 +98,58 @@
             bindings = <&kp>, <&kp>;
         };
 
-        weak: weak {
+        /*
+         * Home row mod timing matches the Ferris config, by MODIFIER:
+         *   weak    (Super, Alt)  -> 200 ms tapping term, 200 ms quick-tap
+         *   shifthr (Ctrl, Shift) -> 165 ms tapping term, 165 ms quick-tap
+         *   tap-preferred = QMK default (hold only after the term expires)
+         *   hold-trigger-key-positions + hold-trigger-on-release = ZMK's
+         *   equivalent of QMK CHORDAL_HOLD: a same-hand key press resolves
+         *   the mod as a tap; opposite hand, thumbs and other same-hand
+         *   home row mods can still trigger the hold (mod stacking).
+         */
+        weak_l: weak_l {
             compatible = "zmk,behavior-hold-tap";
-            label = "WEAK";
-            bindings = <&kp>, <&kp>;
-
             #binding-cells = <2>;
-            tapping-term-ms = <230>;
+            bindings = <&kp>, <&kp>;
             flavor = "tap-preferred";
-            require-prior-idle-ms = <125>;
-            quick-tap-ms = <230>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+            hold-trigger-key-positions = <KEYS_R THUMBS HRM_L>;
+            hold-trigger-on-release;
         };
 
-        shifthr: shifthr {
+        weak_r: weak_r {
             compatible = "zmk,behavior-hold-tap";
-            label = "SHIFTHR";
-            bindings = <&kp>, <&kp>;
-
             #binding-cells = <2>;
-            tapping-term-ms = <185>;
+            bindings = <&kp>, <&kp>;
             flavor = "tap-preferred";
-            quick-tap-ms = <185>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+            hold-trigger-key-positions = <KEYS_L THUMBS HRM_R>;
+            hold-trigger-on-release;
+        };
+
+        shifthr_l: shifthr_l {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <165>;
+            quick-tap-ms = <165>;
+            hold-trigger-key-positions = <KEYS_R THUMBS HRM_L>;
+            hold-trigger-on-release;
+        };
+
+        shifthr_r: shifthr_r {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <165>;
+            quick-tap-ms = <165>;
+            hold-trigger-key-positions = <KEYS_L THUMBS HRM_R>;
+            hold-trigger-on-release;
         };
 
         backspace: backspace {
@@ -111,17 +179,17 @@
 
         default_layer {
             bindings = <
-&kp TAB                  &kp Q  &kp W  &kp E   &kp R         &kp T        &kp Y      &kp U         &kp I      &kp O    &kp P     &kp BACKSPACE
-&hm LEFT_CONTROL ESCAPE  &kp A  &kp S  &kp D   &kp F         &kp G        &kp H      &kp J         &kp K      &kp L    &kp SEMI  &kp SINGLE_QUOTE
-&kp LEFT_SHIFT           &kp Z  &kp X  &kp C   &kp V         &kp B        &kp N      &kp M         &kp COMMA  &kp DOT  &kp FSLH  &kp RIGHT_SHIFT
-                                       &tog 1  &kp LEFT_GUI  &kp SPACE    &kp ENTER  &kp LEFT_ALT  &tog 2
+&kp TAB                  &kp Q             &kp W           &kp E              &kp R               &kp T        &kp Y      &kp U               &kp I              &kp O            &kp P               &kp BACKSPACE
+&hm LEFT_CONTROL ESCAPE  &shifthr_l LCTRL A  &weak_l LALT S  &weak_l LGUI D  &shifthr_l LSHFT F  &kp G        &kp H      &shifthr_r RSHFT J  &weak_r RGUI K  &weak_r RALT L   &shifthr_r RCTRL SEMI  &kp SINGLE_QUOTE
+&kp LEFT_SHIFT           &kp Z             &kp X           &kp C              &kp V               &kp B        &kp N      &kp M               &kp COMMA          &kp DOT          &kp FSLH            &kp RIGHT_SHIFT
+                                                           &tog 1             &kp TAB             &kp SPACE    &kp ENTER  &kp BACKSPACE       &tog 2
             >;
         };
 
         num-and-sym {
             bindings = <
 &trans  &kp EXCL          &kp AT             &kp HASH        &kp DLLR         &kp PRCNT    &kp CARET     &kp AMPS      &kp ASTRK     &kp LPAR      &kp RPAR      &trans
-&trans  &kp NUMBER_1      &kp NUMBER_2       &kp NUMBER_3    &kp NUMBER_4     &kp N5       &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp NUMBER_0  &trans
+&trans  &shifthr_l LCTRL N1  &weak_l LALT N2  &weak_l LGUI N3  &shifthr_l LSHFT N4  &kp N5  &kp NUMBER_6  &shifthr_r RSHFT N7  &weak_r RGUI N8  &weak_r RALT N9  &shifthr_r RCTRL N0  &trans
 &trans  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE  &kp GRAVE    &kp MINUS     &kp EQUAL     &kp PLUS      &kp PERIOD    &kp PIPE      &trans
                                              &to 0           &trans           &trans       &trans        &trans        &to 2
             >;
@@ -130,10 +198,11 @@
         nav-and-fkeys {
             bindings = <
 &trans  &kp F1        &kp F2        &kp F3        &kp F4         &kp F5    &kp F6    &kp F7          &kp F8        &kp F9     &kp F10          &trans
-&trans  &kp F11       &kp F12       &kp DELETE    &none          &none     &kp LEFT  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT  &kp BACKSLASH    &trans
-&trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_DISC 2  &none     &kp HOME  &kp PAGE_DOWN   &kp PAGE_UP   &kp END    &kp PRINTSCREEN  &trans
+&trans  &shifthr_l LCTRL F11  &weak_l LALT F12  &weak_l LGUI DELETE  &kp LSHFT  &none  &kp LEFT  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT  &kp BACKSLASH  &trans
+&trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_DISC 2  &none     &kp HOME  &kp PAGE_DOWN   &kp PAGE_UP   &kp END    &none            &trans
                                     &to 0         &trans         &trans    &trans    &trans          &trans
             >;
         };
     };
 };
+
