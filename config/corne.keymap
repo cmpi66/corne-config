@@ -60,18 +60,21 @@
         };
 
         // E + I -> '
+
         squote {
             bindings = <&kp SQT>;
             key-positions = <3 8>;
         };
 
         // C + , -> "
+
         dquote {
             bindings = <&kp DQT>;
             key-positions = <27 32>;
         };
 
         // W + O -> Print Screen
+
         prtsc {
             bindings = <&kp PSCRN>;
             key-positions = <1 10>;
@@ -108,10 +111,12 @@
          *   the mod as a tap; opposite hand, thumbs and other same-hand
          *   home row mods can still trigger the hold (mod stacking).
          */
+
         weak_l: weak_l {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
+
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
             quick-tap-ms = <200>;
@@ -123,6 +128,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
+
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
             quick-tap-ms = <200>;
@@ -134,6 +140,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
+
             flavor = "tap-preferred";
             tapping-term-ms = <165>;
             quick-tap-ms = <165>;
@@ -145,6 +152,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
+
             flavor = "tap-preferred";
             tapping-term-ms = <165>;
             quick-tap-ms = <165>;
@@ -179,30 +187,29 @@
 
         default_layer {
             bindings = <
-&none  &kp Q               &kp W           &kp E           &kp R               &kp T  &kp Y  &kp U               &kp I           &kp O           &kp P                  &none
-&none  &shifthr_l LCTRL A  &weak_l LALT S  &weak_l LGUI D  &shifthr_l LSHFT F  &kp G  &kp H  &shifthr_r RSHFT J  &weak_r RGUI K  &weak_r RALT L  &shifthr_r RCTRL SEMI  &none
-&none  &kp Z               &kp X           &kp C           &kp V               &kp B  &kp N  &kp M               &kp COMMA       &kp DOT         &kp FSLH               &none
-                                                           &tog 1             &kp TAB             &kp SPACE    &kp ENTER  &kp BACKSPACE       &tog 2
+&none  &kp Q               &kp W           &kp E           &kp R               &kp T        &kp Y      &kp U               &kp I           &kp O           &kp P                  &none
+&none  &shifthr_l LCTRL A  &weak_l LALT S  &weak_l LGUI D  &shifthr_l LSHFT F  &kp G        &kp H      &shifthr_r RSHFT J  &weak_r RGUI K  &weak_r RALT L  &shifthr_r RCTRL SEMI  &none
+&none  &kp Z               &kp X           &kp C           &kp V               &kp B        &kp N      &kp M               &kp COMMA       &kp DOT         &kp FSLH               &none
+                                           &tog 1          &kp TAB             &kp SPACE    &kp ENTER  &kp BACKSPACE       &tog 2
             >;
         };
 
         num-and-sym {
             bindings = <
-&none  &kp EXCL             &kp AT             &kp HASH         &kp DLLR             &kp PRCNT  &kp CARET     &kp AMPS             &kp ASTRK        &kp LPAR         &kp RPAR             &none
-&none  &shifthr_l LCTRL N1  &weak_l LALT N2    &weak_l LGUI N3  &shifthr_l LSHFT N4  &kp N5     &kp NUMBER_6  &shifthr_r RSHFT N7  &weak_r RGUI N8  &weak_r RALT N9  &shifthr_r RCTRL N0  &none
-&none  &kp LEFT_BRACKET     &kp RIGHT_BRACKET  &kp LEFT_BRACE   &kp RIGHT_BRACE      &kp GRAVE  &kp MINUS     &kp EQUAL            &kp PLUS         &kp PERIOD       &kp PIPE             &none
-                                             &to 0           &trans           &trans       &trans        &trans        &to 2
+&none  &kp EXCL             &kp AT             &kp HASH         &kp DLLR             &kp PRCNT    &kp CARET     &kp AMPS             &kp ASTRK        &kp LPAR         &kp RPAR             &none
+&none  &shifthr_l LCTRL N1  &weak_l LALT N2    &weak_l LGUI N3  &shifthr_l LSHFT N4  &kp N5       &kp NUMBER_6  &shifthr_r RSHFT N7  &weak_r RGUI N8  &weak_r RALT N9  &shifthr_r RCTRL N0  &none
+&none  &kp LEFT_BRACKET     &kp RIGHT_BRACKET  &kp LEFT_BRACE   &kp RIGHT_BRACE      &kp GRAVE    &kp MINUS     &kp EQUAL            &kp PLUS         &kp PERIOD       &kp PIPE             &none
+                                               &to 0            &trans               &trans       &trans        &trans               &to 2
             >;
         };
 
         nav-and-fkeys {
             bindings = <
-&none  &kp F1                &kp F2            &kp F3               &kp F4         &kp F5  &kp F6    &kp F7          &kp F8        &kp F9     &kp F10        &none
-&none  &shifthr_l LCTRL F11  &weak_l LALT F12  &weak_l LGUI DELETE  &kp LSHFT      &none   &kp LEFT  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT  &kp BACKSLASH  &none
-&none  &bt BT_SEL 0          &bt BT_SEL 1      &bt BT_SEL 2         &bt BT_DISC 2  &none   &kp HOME  &kp PAGE_DOWN   &kp PAGE_UP   &kp END    &none          &none
-                                    &to 0         &trans         &trans    &trans    &trans          &trans
+&none  &kp F1                &kp F2            &kp F3               &kp F4         &kp F5    &kp F6    &kp F7          &kp F8        &kp F9     &kp F10        &none
+&none  &shifthr_l LCTRL F11  &weak_l LALT F12  &weak_l LGUI DELETE  &kp LSHFT      &none     &kp LEFT  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT  &kp BACKSLASH  &none
+&none  &bt BT_SEL 0          &bt BT_SEL 1      &bt BT_SEL 2         &bt BT_DISC 2  &none     &kp HOME  &kp PAGE_DOWN   &kp PAGE_UP   &kp END    &bt BT_CLR     &none
+                                               &to 0                &trans         &trans    &trans    &trans          &trans
             >;
         };
     };
 };
-
