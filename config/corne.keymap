@@ -74,7 +74,7 @@
         // W + O -> Print Screen
         prtsc {
             bindings = <&kp PSCRN>;
-            key-positions = <2 9>;
+            key-positions = <1 10>;
         };
     };
 
